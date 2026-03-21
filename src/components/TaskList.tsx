@@ -1,15 +1,21 @@
+'use client';
+
+import { useTaskStore } from "@/store/zustand/useTaskStore";
 import TaskItem from "./TaskItem";
 
 export default function TaskList() {
-  const dummyTasks = [
-    { id: "1", title: "Learn Zustand" },
-    { id: "2", title: "Learn Redux" },
-  ];
+  const { tasks, filter } = useTaskStore();
+
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "completed") return task.completed;
+    if (filter === "pending") return !task.completed;
+    return true;
+  });
 
   return (
     <div>
-      {dummyTasks.map((task) => (
-        <TaskItem key={task.id} title={task.title} />
+      {filteredTasks.map((task) => (
+        <TaskItem key={task.id} task={task} />
       ))}
     </div>
   );
